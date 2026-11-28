@@ -1,0 +1,25 @@
+[project]
+name = "library-node-npm"
+type = "library"
+stack = "node"
+template = "npm"
+ci = "github"
+language = "node"
+
+[source_host]
+kind = "github"
+repo = "actionplatform-playground/library-node-npm"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
+
+[[deploy.targets]]
+name = "npm"
+kind = "npm"
+run_by = "github_actions"
+workflow = "publish.yml"
+package = "@actionplatform-playground/library-node-npm"
+
+[gitflow.protection]
+enforce = true
